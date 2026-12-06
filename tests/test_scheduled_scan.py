@@ -201,4 +201,7 @@ def test_the_units_pass_systemd_analyze_verify(tmp_path: Path) -> None:
     )
 
     assert result.returncode == 0, result.stderr
-    assert result.stderr == ""
+    # verify also loads the host's own units; their warnings say nothing about ours.
+    ours = (str(tmp_path), SERVICE_UNIT.name, TIMER_UNIT.name)
+    own_warnings = [line for line in result.stderr.splitlines() if any(name in line for name in ours)]
+    assert own_warnings == [], result.stderr
