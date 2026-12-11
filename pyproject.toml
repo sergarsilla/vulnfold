@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling==1.28.0"]
+requires = ["hatchling==1.33.0"]
 build-backend = "hatchling.build"
 
 [project]
@@ -20,11 +20,11 @@ classifiers = [
     "Topic :: Security",
 ]
 dependencies = [
-    "httpx==0.28.1",
-    "pydantic==2.13.5",
-    "typer==0.27.2",
+    "httpx==0.29.0",
+    "pydantic==2.14.4",
+    "typer==0.29.3",
     "rich==15.0.0",
-    "PyYAML==6.0.3",
+    "PyYAML==6.0.4",
 ]
 
 [project.scripts]
@@ -32,11 +32,11 @@ vulnfold = "vulnfold.cli:app"
 
 [dependency-groups]
 dev = [
-    "pytest==9.1.1",
+    "pytest==9.2.0",
     "pytest-cov==7.1.0",
     "respx==0.23.1",
-    "mypy==2.3.1",
-    "types-PyYAML==6.0.12.20260815",
+    "mypy==2.4.1",
+    "types-PyYAML==6.0.12.20261206",
 ]
 
 [tool.hatch.build.targets.wheel]
